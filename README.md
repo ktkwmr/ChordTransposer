@@ -14,8 +14,8 @@ A web app that transposes chord charts. Paste a chord chart or open a text, PDF,
   テキスト、PDF、画像・スキャン PDF（OCR、日本語・英語）の読み込み
 - **Preview and save** the input or the transposed chart. On phones and tablets, the preview can be pinch-zoomed and printed
   入力・変換結果のプレビューと保存。スマホ・タブレットではプレビューをピンチで拡大・縮小でき、印刷もできる
-- **Installable PWA** that also works offline after the first visit
-  ホーム画面に追加でき、一度開けばオフラインでも動作
+- **Installable PWA**
+  ホーム画面に追加できる
 - **English / Japanese UI**, chosen automatically from your browser language. `/chordtransposer/ja/` is always Japanese, and `?lang=en` / `?lang=ja` overrides both
   英語・日本語の表示に対応。ブラウザの言語で自動選択。`/chordtransposer/ja/` は常に日本語で、`?lang=en` / `?lang=ja` で切り替えも可能
 
@@ -23,13 +23,13 @@ A web app that transposes chord charts. Paste a chord chart or open a text, PDF,
 
 - Files you open and text you enter are processed only in your browser and are never uploaded to a server. The app has no accounts or ads.
 - When you open a PDF or an image, PDF.js, Tesseract.js, and the OCR language data are downloaded from the jsDelivr CDN. jsDelivr receives your IP address and browser information, but not your file.
-- For offline use, the app and the OCR language data are saved in your browser's storage. Clear this site's data to remove them.
+- The app and the OCR language data are saved in your browser's storage. Clear this site's data to remove them.
 - The site is hosted on Cloudflare, which keeps standard access logs (IP address, time, requested page) for operation and security. Page views are counted with Cloudflare Web Analytics, which uses no cookies.
 - Only if you choose “Accept all” in the cookie banner, Google Analytics (through Cloudflare Zaraz, sent from Cloudflare's servers with a shortened IP address) records how the app is used: pages viewed and for how long, buttons tapped and settings changed, and the kind and result of the files opened. File names and your chord charts are never sent. Change your choice from “Cookie settings” at the bottom of the page. See [docs/analytics.md](docs/analytics.md).
 
 - 開いたファイルや入力した内容はブラウザ内だけで処理され、サーバーには送信されません。アカウント登録・広告はありません。
 - PDF や画像を開いたときのみ、PDF.js・Tesseract.js と OCR 用の言語データを jsDelivr CDN から読み込みます。jsDelivr には IP アドレスやブラウザ情報が送られますが、ファイルの内容は送られません。
-- オフラインで使えるよう、アプリ本体と OCR 用データをブラウザ内に保存します。サイトデータを削除すると消えます。
+- アプリ本体と OCR 用データをブラウザ内に保存します。サイトデータを削除すると消えます。
 - サイトは Cloudflare で配信しており、運用・セキュリティのために標準的なアクセスログ（IP アドレス、日時、アクセスしたページ）が記録されます。閲覧数は Cookie を使わない Cloudflare Web Analytics で集計しています。
 - Cookie のバナーで「すべて同意」を選んだ場合に限り、Google アナリティクス（Cloudflare Zaraz 経由。Cloudflare のサーバーから IP アドレスの末尾を削って送信）でアプリの使われ方（見たページと時間、押したボタンと変えた設定、開いたファイルの種類と結果）を記録します。ファイル名とコード譜の内容は送りません。選択はページ下の「Cookie の設定」から変えられます。
 

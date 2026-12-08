@@ -47,11 +47,7 @@ const EN = [
   },
   {
     q: "Does it work on iPhone and Android?",
-    a: 'Yes. It works in the browser on phones, tablets, and computers. On a phone, Input and Output are shown as tabs. You can also add it to your home screen; see <a href="../guide/#offline">install the app</a>.',
-  },
-  {
-    q: "Can I use it offline?",
-    a: "Yes. After your first visit, the app opens and transposes without a connection. Opening PDFs and images needs a connection the first time, to download the reading libraries.",
+    a: 'Yes. It works in the browser on phones, tablets, and computers. On a phone, Input and Output are shown as tabs. You can also add it to your home screen; see <a href="../guide/#install">add it to your home screen</a>.',
   },
   {
     q: "How do I print the result?",
@@ -114,11 +110,7 @@ const JA = [
   },
   {
     q: "iPhone や Android でも使えますか？",
-    a: 'はい。スマホ・タブレット・パソコンのブラウザで使えます。スマホでは入力と出力がタブで切り替わります。ホーム画面に追加することもできます（<a href="../guide/#offline">ホーム画面に追加する</a>を参照）。',
-  },
-  {
-    q: "オフラインでも使えますか？",
-    a: "はい。一度開けば、インターネットに接続していなくてもアプリを開いて移調できます。PDF や画像を開くときは、初回だけ読み取り用のライブラリをダウンロードするため接続が必要です。",
+    a: 'はい。スマホ・タブレット・パソコンのブラウザで使えます。スマホでは入力と出力がタブで切り替わります。ホーム画面に追加することもできます（<a href="../guide/#install">ホーム画面に追加する</a>を参照）。',
   },
   {
     q: "結果を印刷するには？",
@@ -145,7 +137,7 @@ export default {
     heading: "Frequently asked questions",
     nav: "FAQ",
     description:
-      "Answers to common questions about Chord Transposer: privacy, supported files, OCR accuracy, chords that are not transposed, sharps and flats, capo, offline use, printing, and more.",
+      "Answers to common questions about Chord Transposer: privacy, supported files, OCR accuracy, chords that are not transposed, sharps and flats, capo, printing, and more.",
     faq: EN,
     body: () => `<p class="lead">Short answers to common questions. For step-by-step instructions, see the <a href="../guide/">guide</a>.</p>\n${list(EN)}`,
   },
@@ -154,7 +146,7 @@ export default {
     heading: "よくある質問",
     nav: "よくある質問",
     description:
-      "Chord Transposer についてのよくある質問。プライバシー、対応ファイル、OCR の精度、移調されないコード、# と b、カポ、オフラインでの利用、印刷などについてお答えします。",
+      "Chord Transposer についてのよくある質問。プライバシー、対応ファイル、OCR の精度、移調されないコード、# と b、カポ、印刷などについてお答えします。",
     faq: JA,
     body: () => `<p class="lead">よくある質問への短い回答です。詳しい手順は<a href="../guide/">使い方ガイド</a>をご覧ください。</p>\n${list(JA)}`,
   },

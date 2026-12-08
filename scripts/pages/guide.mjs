@@ -41,7 +41,7 @@ export default {
   <li><a href="#check">Check the result</a></li>
   <li><a href="#preview">Preview, print, and save</a></li>
   <li><a href="#phone">On a phone</a></li>
-  <li><a href="#offline">Install the app and use it offline</a></li>
+  <li><a href="#install">Add it to your home screen</a></li>
 </ol></nav>
 
 <h2 id="quick">Transpose a chart in four steps</h2>
@@ -127,14 +127,14 @@ export default {
 </figure>
 <p>Tap the folder button to choose a file from your phone, or a photo from your camera roll. The Preview and Save buttons act on the tab that is open.</p>
 
-<h2 id="offline">Install the app and use it offline</h2>
+<h2 id="install">Add it to your home screen</h2>
 <p>Chord Transposer is a web app you can add to your home screen:</p>
 <ul>
   <li><b>iPhone / iPad (Safari):</b> tap Share, then <b>Add to Home Screen</b>.</li>
   <li><b>Android (Chrome):</b> open the menu and choose <b>Install app</b> or <b>Add to Home screen</b>.</li>
   <li><b>Computer (Chrome / Edge):</b> click the install icon in the address bar.</li>
 </ul>
-<p>After your first visit, the app opens and transposes without an internet connection. The chart you were working on and your settings are kept in your browser, so you can pick up where you left off. Clear this site's data in your browser settings to remove them.</p>
+<p>The chart you were working on and your settings are kept in your browser, so you can pick up where you left off. Clear this site's data in your browser settings to remove them.</p>
 <p>More questions? See the <a href="../faq/">FAQ</a>.</p>
 `,
   },
@@ -155,7 +155,7 @@ export default {
   <li><a href="#check">結果を確認する</a></li>
   <li><a href="#preview">プレビュー・印刷・保存</a></li>
   <li><a href="#phone">スマホで使う</a></li>
-  <li><a href="#offline">ホーム画面に追加してオフラインで使う</a></li>
+  <li><a href="#install">ホーム画面に追加する</a></li>
 </ol></nav>
 
 <h2 id="quick">4 ステップで移調する</h2>
@@ -241,14 +241,14 @@ export default {
 </figure>
 <p>フォルダのボタンをタップすると、スマホ内のファイルや写真ライブラリから選べます。プレビューと保存のボタンは、開いているタブの内容に対して働きます。</p>
 
-<h2 id="offline">ホーム画面に追加してオフラインで使う</h2>
+<h2 id="install">ホーム画面に追加する</h2>
 <p>Chord Transposer はホーム画面に追加できる Web アプリです。</p>
 <ul>
   <li><b>iPhone・iPad（Safari）：</b>共有ボタンをタップし、<b>ホーム画面に追加</b>を選びます。</li>
   <li><b>Android（Chrome）：</b>メニューを開き、<b>アプリをインストール</b>または<b>ホーム画面に追加</b>を選びます。</li>
   <li><b>パソコン（Chrome・Edge）：</b>アドレスバーのインストールのアイコンをクリックします。</li>
 </ul>
-<p>一度開けば、インターネットに接続していなくてもアプリを開いて移調できます。編集中のコード譜と設定はブラウザに保存されるので、次に開いたときに続きから使えます。消したいときは、ブラウザの設定でこのサイトのデータを削除してください。</p>
+<p>編集中のコード譜と設定はブラウザに保存されるので、次に開いたときに続きから使えます。消したいときは、ブラウザの設定でこのサイトのデータを削除してください。</p>
 <p>そのほかの疑問は<a href="../faq/">よくある質問</a>をご覧ください。</p>
 `,
   },
