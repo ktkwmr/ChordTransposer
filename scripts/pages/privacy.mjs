@@ -41,7 +41,7 @@ export default {
 <p>The following data is saved in your browser's storage on your device. It is not sent to us.</p>
 <ul>
   <li><b>Your work and settings:</b> the chord chart you are working on, the transpose and #/♭ settings, the text size, and the name of the file you opened, so you can continue next time.</li>
-  <li><b>App files:</b> the pages and files of this site you have opened, so the app works offline.</li>
+  <li><b>App files:</b> the pages and files of this site you have opened, so the app loads faster next time.</li>
   <li><b>OCR language data:</b> the Japanese and English data for reading text from images, after you first open an image or a scanned PDF.</li>
 </ul>
 <p>To delete this data, clear this site's data (site data, cookies, and storage for ktkwmr.com) in your browser settings.</p>
@@ -122,7 +122,7 @@ export default {
 <p>次のデータを、お使いの端末のブラウザ内に保存します。運営者に送られることはありません。</p>
 <ul>
   <li><b>編集中の内容と設定：</b>次に開いたときに続きから使えるよう、編集中のコード譜、移調と #/♭ の設定、文字サイズ、開いたファイルの名前を保存します。</li>
-  <li><b>アプリのファイル：</b>オフラインでも使えるよう、開いた本サイトのページやファイルを保存します。</li>
+  <li><b>アプリのファイル：</b>次に速く開けるよう、開いた本サイトのページやファイルを保存します。</li>
   <li><b>OCR 用の言語データ：</b>画像やスキャンした PDF を初めて開いたときに、文字を読み取るための日本語・英語のデータを保存します。</li>
 </ul>
 <p>消したいときは、ブラウザの設定でこのサイト（ktkwmr.com）のデータ（サイトデータ・Cookie・ストレージ）を削除してください。</p>
