@@ -32,6 +32,7 @@ ${SHIFT_KEYS.map((from) => `    <tr><th scope="row">${from}</th>${SHIFT_KEYS.map
 
 export default {
   slug: "key-chart",
+  modified: "2026-10-12",
   en: {
     title: "Chords in Every Key: Transposition Chart",
     nav: "Chords in every key",

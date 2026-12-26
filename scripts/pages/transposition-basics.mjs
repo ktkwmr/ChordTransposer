@@ -1,5 +1,6 @@
 export default {
   slug: "transposition-basics",
+  modified: "2026-10-12",
   en: {
     title: "How to Transpose Chords: A Beginner's Guide",
     heading: "How to transpose chords: a beginner's guide",

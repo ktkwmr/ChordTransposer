@@ -24,6 +24,7 @@ const img = (lang, name, alt, { phone, maxWidth, half } = {}) => {
 
 export default {
   slug: "guide",
+  modified: "2026-12-08",
   en: {
     title: "How to Use Chord Transposer: Complete Guide",
     heading: "How to use Chord Transposer",
