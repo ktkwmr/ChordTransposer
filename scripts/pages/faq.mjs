@@ -131,6 +131,7 @@ const list = (items) =>
 
 export default {
   slug: "faq",
+  modified: "2026-12-08",
   faq: true,
   en: {
     title: "Chord Transposer FAQ",

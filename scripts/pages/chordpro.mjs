@@ -1,5 +1,6 @@
 export default {
   slug: "chordpro",
+  modified: "2026-10-12",
   en: {
     title: "ChordPro Format Explained: Chords in Brackets",
     heading: "The ChordPro format explained",

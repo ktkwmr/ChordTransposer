@@ -47,6 +47,7 @@ ${rows.join("\n")}
 
 export default {
   slug: "capo-chart",
+  modified: "2026-10-12",
   en: {
     title: "Capo Chart: Which Fret to Use for Every Key",
     nav: "Capo chart",

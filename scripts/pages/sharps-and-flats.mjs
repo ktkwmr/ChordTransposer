@@ -19,6 +19,7 @@ ${rows.join("\n")}
 
 export default {
   slug: "sharps-and-flats",
+  modified: "2026-10-12",
   en: {
     title: "Sharps or Flats? How to Choose # and b in Chord Charts",
     heading: "Sharps or flats? Choosing # and b in chord charts",

@@ -33,8 +33,8 @@ A web app that transposes chord charts. Paste a chord chart or open a text, PDF,
 - サイトは Cloudflare で配信しており、運用・セキュリティのために標準的なアクセスログ（IP アドレス、日時、アクセスしたページ）が記録されます。閲覧数は Cookie を使わない Cloudflare Web Analytics で集計しています。
 - Cookie のバナーで「すべて同意」を選んだ場合に限り、Google アナリティクス（Cloudflare Zaraz 経由。Cloudflare のサーバーから IP アドレスの末尾を削って送信）でアプリの使われ方（見たページと時間、押したボタンと変えた設定、開いたファイルの種類と結果）を記録します。ファイル名とコード譜の内容は送りません。選択はページ下の「Cookie の設定」から変えられます。
 
-The same notice is shown in the app under ⚙ → **Privacy**. The full privacy policy, including the notice for advertising (Google AdSense) and external transmission, is at `/chordtransposer/privacy/` (Japanese: `/chordtransposer/ja/privacy/`), and the operator information is at `/chordtransposer/about/`.
-アプリ内の ⚙ → **プライバシー** でも同じ内容を表示しています。広告（Google AdSense）や外部送信についての説明を含むプライバシーポリシーは `/chordtransposer/ja/privacy/`、運営者情報は `/chordtransposer/ja/about/` にあります。
+The same notice is shown in the app under ⚙ → **Privacy**. The full privacy policy, including the notice for advertising (Google AdSense) and external transmission, is at `https://ktkwmr.com/privacy/#chordtransposer` (Japanese: `https://ktkwmr.com/ja/privacy/#chordtransposer`), and the operator information is at `https://ktkwmr.com/about/`.
+アプリ内の ⚙ → **プライバシー** でも同じ内容を表示しています。広告（Google AdSense）や外部送信についての説明を含むプライバシーポリシーは `https://ktkwmr.com/ja/privacy/#chordtransposer`、運営者情報は `https://ktkwmr.com/ja/about/` にあります。
 
 ## Project structure / 構成
 
@@ -121,8 +121,8 @@ Articles about using the app and transposing chords, in English and Japanese:
 | Sharps or flats? | `/chordtransposer/sharps-and-flats/` | `/chordtransposer/ja/sharps-and-flats/` |
 | The ChordPro format | `/chordtransposer/chordpro/` | `/chordtransposer/ja/chordpro/` |
 | FAQ | `/chordtransposer/faq/` | `/chordtransposer/ja/faq/` |
-| About this site (operator) | `/chordtransposer/about/` | `/chordtransposer/ja/about/` |
-| Privacy policy | `/chordtransposer/privacy/` | `/chordtransposer/ja/privacy/` |
+| About this site (operator) | `https://ktkwmr.com/about/` | `https://ktkwmr.com/ja/about/` |
+| Privacy policy | `https://ktkwmr.com/privacy/#chordtransposer` | `https://ktkwmr.com/ja/privacy/#chordtransposer` |
 
 Each page is written in `scripts/pages/<slug>.mjs`, with the English and Japanese text written separately (the articles are not translated string by string). The shared header, footer, styles, and `<head>` tags (canonical, hreflang, Open Graph, JSON-LD) are in `scripts/pages/layout.mjs`. Tables such as the capo chart are computed in `scripts/pages/music.mjs`.
 
@@ -135,7 +135,7 @@ node scripts/build-pages.mjs --check  # exit 1 if something is out of date
 
 To add a page, create `scripts/pages/<slug>.mjs` and add the slug to `PAGES` (articles) or `INFO_PAGES` (site information such as the privacy policy) in `scripts/build-pages.mjs`; it is added to the footer of every page and to the sitemap.
 
-When a service that receives visitors' information is added or removed (for example when ads are added), update `scripts/pages/privacy.mjs` and its `modified` date, and the Privacy text in the app (`privacy.body` in `index.html`).
+When a service that receives visitors' information is added or removed (for example when ads are added), update `scripts/pages/app-notes.mjs` in ktkwmr/ktkwmr.com and its `modified` date, and the Privacy text in the app (`privacy.body` in `index.html`).
 
 Example chord charts must be original or in the public domain (for example *Amazing Grace* and 「故郷」). Do not use lyrics of copyrighted songs.
 
