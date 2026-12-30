@@ -17,7 +17,13 @@ PDF.js and Tesseract.js are loaded only when you open a PDF or an image file.
 - Package: pdfjs-dist
 - Purpose: reading text from PDF files
 - License: Apache License 2.0 (full text in section 3)
-- Copyright: 2023 Mozilla Foundation
+- Copyright: 2024 Mozilla Foundation
+- Contains: core-js (MIT License, Copyright 2013-2025 Denis Pushkarev,
+  2025-2026 CoreJS Company)
+- Image and color decoders, loaded from the same package only when a PDF
+  needs them (their license texts are in its wasm/ folder): OpenJPEG
+  (BSD 2-Clause License), the JBIG2 decoder of PDFium (BSD 3-Clause License),
+  and qcms (MIT License, Mozilla Corporation and Marti Maria)
 - Source: https://github.com/mozilla/pdf.js
 
 ### Tesseract.js
@@ -63,8 +69,6 @@ Where the libraries provide a notice, it is kept in those files.
   https://github.com/imaya/zlib.js
 - bmp-js - MIT License
   https://github.com/shaozilee/bmp-js
-- is-electron - MIT License
-  https://github.com/cheton/is-electron
 - idb-keyval - Apache License 2.0
   https://github.com/jakearchibald/idb-keyval
 - wasm-feature-detect - Apache License 2.0
