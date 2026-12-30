@@ -643,9 +643,9 @@
       *, *::before, *::after { transition: none !important; }
     }
 
-    /* Links to two related apps on ktkwmr.com, right below the app (definitions: related-apps.json in ktkwmr/webapp-baseline, §9-18) */
-    .related { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: 10px 12px; margin: 0; padding: 20px var(--pr) 0 var(--pl); }
-    @media (max-width: 600px) { .related { grid-template-columns: minmax(0, 1fr); } }
+    /* Links to two related apps and a random one on ktkwmr.com, right below the app (definitions: related-apps.json in ktkwmr/webapp-baseline, §9-18) */
+    .related { display: grid; grid-template-columns: repeat(3, minmax(0, 340px)); gap: 10px 12px; margin: 0; padding: 20px var(--pr) 0 var(--pl); }
+    @media (max-width: 860px) { .related { grid-template-columns: minmax(0, 1fr); } }
     .related a { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 9px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); color: var(--ink); text-decoration: none; touch-action: manipulation; transition: background-color .12s, border-color .12s, transform .1s ease-out; }
     .related a > span { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
     .related b { font-size: 14px; font-weight: 700; line-height: 1.4; }
@@ -743,11 +743,13 @@
 
   </div>
 
-  <!-- 関連アプリへのリンク（2 つ。同じタブ・同じ言語のページへ。定義の正本は ktkwmr/webapp-baseline の related-apps.json） -->
+  <!-- 関連アプリへのリンク（同じタブ・同じ言語のページへ）。1・2 つ目: つながりの強いアプリ（定義の正本は ktkwmr/webapp-baseline の related-apps.json）。3 つ目: /more-apps.js（ktkwmr/ktkwmr.com）がほかのアプリをランダムに 1 つ入れる。読めないときはアプリ一覧へのリンクのまま -->
   <nav class="related" aria-label="Related apps" data-i18n-attr="aria-label:rel.label">
     <a href="/guitarchordfinder/" data-i18n-attr="href:rel.1.href"><span><b data-i18n="rel.1.text">See how to play the chords</b><small>Guitar Chord Finder</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
-    <a href="/setlistmetronome/" data-i18n-attr="href:rel.2.href"><span><b data-i18n="rel.2.text">Save your live songs’ tempos in a setlist</b><small>Setlist Metronome</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+    <a href="/demotrackmaker/" data-i18n-attr="href:rel.2.href"><span><b data-i18n="rel.2.text">Make a backing track from chords</b><small>Demo Track Maker</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+    <a href="https://ktkwmr.com/" data-more-app data-i18n-attr="href:rel.3.href"><span><b data-i18n="rel.3.text">See all the apps</b><small>ktkwmr.com</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
   </nav>
+  <script src="/more-apps.js" defer></script>
 
   <!-- アプリの下の説明。生成される ja/index.html では日本語になり、検索エンジンが読む本文にもなる -->
   <section class="intro" aria-labelledby="introTitle">
@@ -897,8 +899,10 @@
           "rel.label": "Related apps",
           "rel.1.text": "See how to play the chords",
           "rel.1.href": "/guitarchordfinder/",
-          "rel.2.text": "Save your live songs’ tempos in a setlist",
-          "rel.2.href": "/setlistmetronome/",
+          "rel.2.text": "Make a backing track from chords",
+          "rel.2.href": "/demotrackmaker/",
+          "rel.3.text": "See all the apps",
+          "rel.3.href": "https://ktkwmr.com/",
           "home.url": "https://ktkwmr.com/",
           "foot.meta": "<span>Chord Transposer · © 2026 ktkwmr</span>\n<a href=\"/privacy/#chordtransposer\" target=\"_blank\" rel=\"noopener\">Privacy policy</a>\n<a href=\"/about/\" target=\"_blank\" rel=\"noopener\">About this site</a>\n<a href=\"#\" class=\"cookie-settings\">Cookie settings</a>\n<a href=\"https://github.com/ktkwmr/ChordTransposer\" target=\"_blank\" rel=\"noopener\">Source code on GitHub</a>\n<a href=\"https://github.com/ktkwmr/ChordTransposer/issues\" target=\"_blank\" rel=\"noopener\">Feedback</a>\n<a href=\"https://ktkwmr.com/\" target=\"_blank\" rel=\"noopener\">More apps by ktkwmr</a>",
           "help.more": "Read the full guide →",
@@ -964,8 +968,10 @@
           "rel.label": "関連アプリ",
           "rel.1.text": "コードの押さえ方を確認",
           "rel.1.href": "/guitarchordfinder/ja/",
-          "rel.2.text": "ライブ曲のテンポをセットリストに登録",
-          "rel.2.href": "/setlistmetronome/ja/",
+          "rel.2.text": "コード進行から伴奏を作成",
+          "rel.2.href": "/demotrackmaker/ja/",
+          "rel.3.text": "アプリの一覧を見る",
+          "rel.3.href": "https://ktkwmr.com/ja/",
           "home.url": "https://ktkwmr.com/ja/",
           "foot.meta": "<span>Chord Transposer · © 2026 ktkwmr</span>\n<a href=\"/ja/privacy/#chordtransposer\" target=\"_blank\" rel=\"noopener\">プライバシーポリシー</a>\n<a href=\"/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>\n<a href=\"#\" class=\"cookie-settings\">Cookie の設定</a>\n<a href=\"https://github.com/ktkwmr/ChordTransposer\" target=\"_blank\" rel=\"noopener\">GitHub のソースコード</a>\n<a href=\"https://github.com/ktkwmr/ChordTransposer/issues\" target=\"_blank\" rel=\"noopener\">ご意見・ご質問</a>\n<a href=\"https://ktkwmr.com/ja/\" target=\"_blank\" rel=\"noopener\">ktkwmr のほかのアプリ</a>",
           "help.more": "詳しい使い方ガイドを見る →",
