@@ -1462,7 +1462,7 @@
       }
 
       async function ensureOcrWorker() {
-        await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+        await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js");
         if (!ocrWorker) {
           ocrWorker = await window.Tesseract.createWorker("jpn+eng", 1, {
             logger: function (m) {
@@ -1477,26 +1477,23 @@
         return ocrWorker;
       }
 
-      function loadPdfJs() {
-        return new Promise((resolve, reject) => {
-          if (window.pdfjsLib) {
-            resolve();
-            return;
-          }
-          const existing = document.querySelector('script[data-lib="pdfjs"]');
-          if (existing) {
-            existing.addEventListener("load", () => resolve());
-            existing.addEventListener("error", () => reject(new Error("load failed")));
-            return;
-          }
-          const s = document.createElement("script");
-          s.src = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js";
-          s.async = true;
-          s.dataset.lib = "pdfjs";
-          s.onload = () => resolve();
-          s.onerror = () => reject(new Error(t("err.pdfLib")));
-          document.head.appendChild(s);
-        });
+      // Tesseract.js 6 以降は行の一覧（data.lines）がなく、ブロック → 段落 → 行の入れ子で返る
+      function ocrLines(data) {
+        return (data.blocks || []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines));
+      }
+
+      // legacy/ は、新しい JavaScript の機能がないブラウザ向けの補完が入ったビルド。
+      // wasm/ は JPEG 2000・JBIG2 の画像（スキャンした PDF に多い）を開くのに使う
+      const PDFJS_URL = "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/";
+      let pdfjsLib = null;
+      async function loadPdfJs() {
+        if (pdfjsLib) return;
+        try {
+          pdfjsLib = await import(PDFJS_URL + "legacy/build/pdf.min.mjs");
+        } catch (e) {
+          throw new Error(t("err.pdfLib"));
+        }
+        pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_URL + "legacy/build/pdf.worker.min.mjs";
       }
 
       // pdf.js の getTextContent() が返す位置情報つきの断片から、
@@ -1554,11 +1551,11 @@
         canvas.width = Math.ceil(viewport.width);
         canvas.height = Math.ceil(viewport.height);
         const ctx2d = canvas.getContext("2d");
-        await page.render({ canvasContext: ctx2d, viewport: viewport }).promise;
+        await page.render({ canvasContext: ctx2d, canvas: canvas, viewport: viewport }).promise;
         const worker = await ensureOcrWorker();
-        const result = await worker.recognize(canvas);
+        const result = await worker.recognize(canvas, {}, { blocks: true });
         return ensureBlankLineBeforeChords(
-          restoreOcrBars(mergeWrappedOcrLines(result.data.lines || [], canvas.width))
+          restoreOcrBars(mergeWrappedOcrLines(ocrLines(result.data), canvas.width))
         );
       }
 
@@ -1566,10 +1563,8 @@
         setLoading(true, t("load.readPdf"), 0.05);
         try {
           await loadPdfJs();
-          window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-            "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
           const buf = await file.arrayBuffer();
-          const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+          const pdf = await pdfjsLib.getDocument({ data: buf, wasmUrl: PDFJS_URL + "wasm/" }).promise;
           const pageCount = Math.min(pdf.numPages, PDF_PAGE_LIMIT);
 
           // 1st pass: pull the embedded text layer from every page
@@ -1617,8 +1612,8 @@
           });
           const worker = await ensureOcrWorker();
           setLoading(true, t("load.readImage"), 0.2);
-          const result = await worker.recognize(img);
-          const text = ensureBlankLineBeforeChords(restoreOcrBars(mergeWrappedOcrLines(result.data.lines || [], img.naturalWidth || img.width || 1)));
+          const result = await worker.recognize(img, {}, { blocks: true });
+          const text = ensureBlankLineBeforeChords(restoreOcrBars(mergeWrappedOcrLines(ocrLines(result.data), img.naturalWidth || img.width || 1)));
           if (!looksLikeChordChart(text)) {
             throw Object.assign(new Error("not-chart"), { code: "not-chart" });
           }
